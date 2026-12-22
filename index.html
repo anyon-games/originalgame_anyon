@@ -205,8 +205,9 @@ var GAMES = [
   tags:["8人","脱出","探索"], preview:"escape-preview.webp",
   publicUrl:"https://muse.ai/s/tuo-chu-gemu-gong-kai-ban-2-ge7fz0nxnxyxpo/PmUgxStuXkqWKtBAIz88_2xrUKDDz8_QPqIeNw6cKdI",
   desc:"演劇部室に閉じ込められた8人と、30分以内に脱出を目指す探索ゲーム。部室を調べてアイテムを集め、謎を解いて扉を開ける。"},
- {slug:"odian-jing-ying-gemu-2", name:"アニマルカフェ", cats:["eight","idle","keiei"],
-  tags:["8人","放置","経営"], preview:"animal-cafe-preview.webp", pending:true,
+ {slug:"animarukahue-gong-kai-ban", icon:"odian-jing-ying-gemu-2.webp", name:"アニマルカフェ", cats:["eight","idle","keiei"],
+  tags:["8人","放置","経営"], preview:"animal-cafe-preview.webp",
+  publicUrl:"https://muse.ai/s/animarukahue-gong-kai-ban-ww7ixzdxyisxgi/AbSjzVxk7vQqwdUzVuElS_KGjkN9ZqAlY6-YrwKrw_0",
   desc:"幼馴染の佐伯イッテツと共に、借金を抱えたアニマルカフェ「もみじ亭」を立て直す放置経営ゲーム。8人のスタッフを仲間にしてフロアを広げ、売上を伸ばして借金を返済していく。"}
 ];
 
@@ -259,7 +260,7 @@ function render(){
       '<div class="card-body">'+
       (g.preview?'<figure class="preview"><img src="'+(IMAGES[g.preview]||('assets/'+g.preview))+'" alt="'+esc(g.name)+'のゲーム画面見本" loading="lazy"><figcaption>ゲーム画面</figcaption></figure>':"")+
       '<div class="card-main">'+
-      '<div class="card-top"><img class="icon" src="'+(IMAGES[g.slug+'.webp']||('assets/'+g.slug+'.webp'))+'" alt="'+esc(g.name)+'のアイコン">'+
+      '<div class="card-top"><img class="icon" src="'+(IMAGES[g.icon||(g.slug+'.webp')]||('assets/'+(g.icon||(g.slug+'.webp'))))+'" alt="'+esc(g.name)+'のアイコン">'+
       '<div><h2>'+(g.nameHtml||esc(g.name))+'</h2><div class="tags">'+
         g.tags.map(function(t){return '<span class="tag">'+esc(t)+'</span>';}).join("")+
       '</div></div></div>'+
